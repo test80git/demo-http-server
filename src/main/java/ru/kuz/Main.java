@@ -14,6 +14,14 @@ public class Main {
             Socket socket = serverSocket.accept();
             System.out.println("Клиент подключился");
             // в браузере выполнить http://localhost:8189/
+
+            // Вычитываем запрос от клиента
+            byte[] buffer = new byte[8192];
+            int read = socket.getInputStream().read(buffer);
+            System.out.println(read);
+            String request = new String(buffer, 0, read);
+            System.out.println(request);
+
         } catch (IOException e) {
             e.printStackTrace();
         } finally {

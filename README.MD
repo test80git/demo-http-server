@@ -66,3 +66,37 @@
 | **localhost** | Специальное доменное имя, которое всегда указывает на ваш собственный компьютер. |
 | **TCP** | Надежный транспортный протокол, гарантирующий доставку данных. |
 | **HTTP** | Протокол прикладного уровня, описывающий формат запросов и ответов в вебе. |
+
+---
+# Чтение запроса:  
+Получить из socket.getInputStream() те данные, которые отправил браузер (метод, путь, заголовки).
+
+```java
+         byte[] buffer = new byte[8192];
+            int read = socket.getInputStream().read(buffer);
+            System.out.println(read);
+            String request = new String(buffer, 0, read);
+            System.out.println(request);
+```
+Текст который пришел от браузера:
+```text
+GET / HTTP/1.1
+Host: localhost:8189
+Connection: keep-alive
+Cache-Control: max-age=0
+sec-ch-ua: "Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Windows"
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+Sec-Fetch-Site: none
+Sec-Fetch-Mode: navigate
+Sec-Fetch-User: ?1
+Sec-Fetch-Dest: document
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
+Cookie: Idea-78482d70=3040b638-46e6-47d7-b2b6-06550c391f39; Idea-784829af=c63bc421-1179-493c-915a-7bd3c0fefc5a; _ga=GA1.1.1060880251.1762093826; jenkins-timestamper-offset=-10800000; Studio-c95057a4=3aa12b4e-35b5-41d7-934e-3f05e5364aca; userSettings={"language":"en"}; _ga_FVWC4GKEYS=GS2.1.s1772823092$o5$g1$t1772831709$j60$l0$h0
+```
+
+
