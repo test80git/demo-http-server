@@ -99,4 +99,15 @@ Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
 Cookie: Idea-78482d70=3040b638-46e6-47d7-b2b6-06550c391f39; Idea-784829af=c63bc421-1179-493c-915a-7bd3c0fefc5a; _ga=GA1.1.1060880251.1762093826; jenkins-timestamper-offset=-10800000; Studio-c95057a4=3aa12b4e-35b5-41d7-934e-3f05e5364aca; userSettings={"language":"en"}; _ga_FVWC4GKEYS=GS2.1.s1772823092$o5$g1$t1772831709$j60$l0$h0
 ```
 
+## Отправляем ответ клиенту
+```java
+  String response = "HTTP/1.1 200 OK\r\n"+
+                              "Content-Type: text/html\r\n"+
+                              "\r\n"+
+                              "<html><body><h1>Hello World!</h1></body></html>";
+            socket.getOutputStream().write(response.getBytes());
+```
+![img.png](img.png)
 
+
+      
