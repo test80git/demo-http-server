@@ -32,4 +32,12 @@ public class HttpRequest {
         System.out.println("URI: " + uri);
         System.out.println("Query: " + query);
     }
+
+    public String getUri() {
+        return uri;
+    }
+
+    public String getQuery() {
+        return query;
+    }
 }
