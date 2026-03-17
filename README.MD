@@ -89,14 +89,10 @@
 ```java
          byte[] buffer = new byte[8192];
 int read = socket.getInputStream().read(buffer);
-            System.out.
-
-println(read);
+            System.out.println(read);
 
 String request = new String(buffer, 0, read);
-            System.out.
-
-println(request);
+            System.out.println(request);
 ```
 
 Текст который пришел от браузера:
@@ -128,11 +124,7 @@ Cookie: Idea-78482d70=3040b638-46e6-47d7-b2b6-06550c391f39; Idea-784829af=c63bc4
                     "Content-Type: text/html\r\n" +
                     "\r\n" +
                     "<html><body><h1>Hello World!</h1></body></html>";
-            socket.
-
-getOutputStream().
-
-write(response.getBytes());
+            socket.getOutputStream().write(response.getBytes());
 ```
 
 ![img.png](img.png)

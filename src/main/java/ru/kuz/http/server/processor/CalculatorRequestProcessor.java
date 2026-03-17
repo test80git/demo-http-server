@@ -10,12 +10,15 @@ public class CalculatorRequestProcessor implements RequestProcessor {
     @Override
     public void execute(HttpRequest request, OutputStream output) throws IOException {
         // Отправляем ответ
-        String body = "<html><body><h1>1 + 2 = 3</h1></body></html>";
-       String response = "HTTP/1.1 200 OK\r\n" +
-                   "Content-Type: text/html\r\n" +
-                   "Content-Length: " + body.length() + "\r\n" +
-                   "\r\n" +
-                   body;
+        Integer a = Integer.valueOf(request.getParameters().get("a"));
+        Integer b = Integer.valueOf(request.getParameters().get("b"));
+        String result = a + " + " + b + " = " + (a + b);
+
+        String response = "HTTP/1.1 200 OK\r\n" +
+                          "Content-Type: text/html\r\n" +
+                          "Content-Length: " + body.length() + "\r\n" +
+                          "\r\n" +
+                          "<html><body><h1>" + result + "</h1></body></html>";
         output.write(response.getBytes(StandardCharsets.UTF_8));
         output.flush();
     }

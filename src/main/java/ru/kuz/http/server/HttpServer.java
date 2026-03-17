@@ -45,7 +45,7 @@ public class HttpServer {
             if (bytesRead > 0) {
                 String rawRequest = new String(buffer, 0, bytesRead);
                 request = new HttpRequest(rawRequest);
-                request.print(false);
+                request.print(true);
             }
             dispatcher.execute(request, socket.getOutputStream());
 
