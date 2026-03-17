@@ -56,9 +56,9 @@ public class HttpServer {
             int bytesRead = socket.getInputStream().read(buffer);
 
             if (bytesRead > 0) {
-                String request = new String(buffer, 0, bytesRead);
-                String firstLine = request.split("\n")[0];
-                System.out.println("      - Запрос: " + firstLine);
+                String rawRequest = new String(buffer, 0, bytesRead);
+                HttpRequest request = new HttpRequest(rawRequest);
+                request.print(false);
             }
 
             // Отправляем ответ
