@@ -10,7 +10,7 @@ public class CalculatorRequestProcessor implements RequestProcessor {
     @Override
     public void execute(HttpRequest request, OutputStream output) throws IOException {
         // Отправляем ответ
-        String body = "<html><body><h1>Hello World!</h1></body></html>";
+        String body = "<html><body><h1>1 + 2 = 3</h1></body></html>";
        String response = "HTTP/1.1 200 OK\r\n" +
                    "Content-Type: text/html\r\n" +
                    "Content-Length: " + body.length() + "\r\n" +

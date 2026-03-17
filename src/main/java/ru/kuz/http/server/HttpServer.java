@@ -1,10 +1,6 @@
 package ru.kuz.http.server;
 
-import ru.kuz.http.server.processor.CalculatorRequestProcessor;
-import ru.kuz.http.server.processor.FaviconRequestProcessor;
-import ru.kuz.http.server.processor.HelloRequestProcessor;
-import ru.kuz.http.server.processor.NotFoundRequestProcessor;
-import ru.kuz.http.server.processor.RequestProcessor;
+import ru.kuz.http.server.dispatcher.Dispatcher;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -17,18 +13,12 @@ import java.util.concurrent.TimeUnit;
 public class HttpServer {
     private final int port;
     private ExecutorService threadPool;
-    private RequestProcessor helloProcessor;
-    private RequestProcessor calculateProcessor;
-    private RequestProcessor notFoundProcessor;
-    private RequestProcessor faviconProcessor;
+    private Dispatcher dispatcher;
 
     public HttpServer(int port, int poolSize) {
         this.port = port;
         this.threadPool = Executors.newFixedThreadPool(poolSize);
-        this.helloProcessor = new HelloRequestProcessor();
-        this.calculateProcessor = new CalculatorRequestProcessor();
-        this.notFoundProcessor = new NotFoundRequestProcessor();
-        this.faviconProcessor = new FaviconRequestProcessor();
+        this.dispatcher = new Dispatcher();
 
         if (threadPool instanceof ThreadPoolExecutor) {
             ThreadPoolExecutor tpe = (ThreadPoolExecutor) threadPool;
@@ -57,16 +47,8 @@ public class HttpServer {
                 request = new HttpRequest(rawRequest);
                 request.print(false);
             }
+            dispatcher.execute(request, socket.getOutputStream());
 
-            if (request.getUri().equals("/hello")) {
-                helloProcessor.execute(request, socket.getOutputStream());
-            } else if (request.getUri().equals("/calculator")) {
-                calculateProcessor.execute(request, socket.getOutputStream());
-            } else if (request.getUri().equals("/favicon.ico")) {
-                faviconProcessor.execute(request, socket.getOutputStream());
-            } else {
-                notFoundProcessor.execute(request, socket.getOutputStream());
-            }
         } catch (IOException e) {
             e.printStackTrace();
         }
