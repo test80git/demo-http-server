@@ -1,4 +1,7 @@
 # 📘 README.md — Учебный HTTP-сервер на Java Socket API
+## https://www.youtube.com/watch?v=9I5ro61XSyo
+OTUS IT Онлайн - образование
+Реализация простого HTTP сервера на Java // Демо-занятие курса «Java-разработчик»
 
 ## 🎯 **Цель проекта**
 
@@ -89,10 +92,14 @@
 ```java
          byte[] buffer = new byte[8192];
 int read = socket.getInputStream().read(buffer);
-            System.out.println(read);
+            System.out.
+
+println(read);
 
 String request = new String(buffer, 0, read);
-            System.out.println(request);
+            System.out.
+
+println(request);
 ```
 
 Текст который пришел от браузера:
@@ -124,7 +131,11 @@ Cookie: Idea-78482d70=3040b638-46e6-47d7-b2b6-06550c391f39; Idea-784829af=c63bc4
                     "Content-Type: text/html\r\n" +
                     "\r\n" +
                     "<html><body><h1>Hello World!</h1></body></html>";
-            socket.getOutputStream().write(response.getBytes());
+            socket.
+
+getOutputStream().
+
+write(response.getBytes());
 ```
 
 ![img.png](img.png)
@@ -241,8 +252,8 @@ TERMINATED (завершен) ← BLOCKED/WAITING (ждет ресурса)
 
 5. Лямбды () -> {} — это просто короткая запись анонимных классов
 
+## ✅ Разница и правильность
 
-## ✅ Разница и правильность  
 ### 🔍 Краткое сравнение
 
 | Метод	                     | Когда использовать                                                 |
@@ -250,6 +261,34 @@ TERMINATED (завершен) ← BLOCKED/WAITING (ждет ресурса)
 | execute(Runnable)          | 	✅ Когда не нужен результат выполнения. Просто запустить и забыть. |
 | submit(Callable/Runnable)	 | ✅ Когда нужен результат (Future) или отслеживание завершения.      |
 
+---
+---
 
+## Ключевые заголовки для скачивания:
 
-      
+* Content-Type: application/octet-stream — говорит браузеру "это файл"
+
+* Content-Disposition: attachment; filename="..." — заставляет скачивать
+
+### 3️⃣ Разные MIME-типы для картинок
+
+| Тип файла	  | Content-Type  |
+|-------------|---------------|
+| .ico	       | image/x-icon  |
+| .jpg/.jpeg	 | image/jpeg    |
+| .png	       | image/png     |
+| .gif	       | image/gif     |
+| .svg	       | image/svg+xml |
+
+## 🔍 Как это работает
+
+| Запрос                 | 	Обработчик                          |
+|------------------------|--------------------------------------|
+| /download/new_file.txt | 	✅ FileDownloadProcessor             |
+| /download/favicon.ico  | 	✅ FileDownloadProcessor             |
+| /hello	                | ✅ HelloRequestProcessor              |
+| /favicon	              | ✅ FaviconRequestProcessor            |
+| /new_file.txt	         | ✅ FileRequestProcessor (отображение) |
+
+FileDownloadProcessor должен всегда заставлять браузер скачивать файл (с заголовком Content-Disposition: attachment), а
+FileRequestProcessor — отображать его в браузере.
